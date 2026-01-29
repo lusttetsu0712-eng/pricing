@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pricing | 料金表</title>
+  <meta name="description" content="撮影・編集の料金表。プラン、納品物、オプション、制作フローを明確に。" />
+  <style>
+    :root{
+      --bg:#0b0d12;
+      --panel:#0f131b;
+      --panel2:#0c1017;
+      --line:rgba(255,255,255,.08);
+      --text:rgba(255,255,255,.92);
+      --muted:rgba(255,255,255,.64);
+      --muted2:rgba(255,255,255,.48);
+      --accent:#7c5cff;
+      --accent2:#20e3b2;
+      --shadow: 0 18px 60px rgba(0,0,0,.45);
+      --radius: 18px;
+      --radius2: 26px;
+      --max: 1120px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+              Roboto, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP",
+              "Yu Gothic", "YuGothic", "Meiryo", Arial, sans-serif;
+    }
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg:#f6f7fb;
+        --panel:#ffffff;
+        --panel2:#ffffff;
+        --line:rgba(15,18,24,.10);
+        --text:rgba(15,18,24,.92);
+        --muted:rgba(15,18,24,.62);
+        --muted2:rgba(15,18,24,.46);
+        --shadow: 0 20px 60px rgba(15,18,24,.10);
+      }
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      background:
+        radial-gradient(1200px 600px at 20% -10%, rgba(124,92,255,.28), transparent 55%),
+        radial-gradient(900px 520px at 95% 10%, rgba(32,227,178,.18), transparent 55%),
+        radial-gradient(900px 520px at 30% 110%, rgba(124,92,255,.12), transparent 55%),
+        var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      text-rendering:optimizeLegibility;
+    }
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:28px 18px 72px}
+    .nav{
+      display:flex; align-items:center; justify-content:space-between; gap:14px;
+      padding:14px 16px;
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border:1px solid var(--line);
+      border-radius:var(--radius2);
+      box-shadow:var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+    .brand{display:flex; align-items:center; gap:10px}
+    .logo{
+      width:36px; height:36px; border-radius:12px;
+      background: conic-gradient(from 210deg, var(--accent), var(--accent2), var(--accent));
+      box-shadow: 0 10px 30px rgba(124,92,255,.18);
+    }
+    .brand .name{font-weight:700; letter-spacing:.2px}
+    .brand .tag{font-size:12px; color:var(--muted2)}
+    .navlinks{display:flex; gap:14px; flex-wrap:wrap; justify-content:flex-end}
+    .navlinks a{
+      font-size:13px; color:var(--muted);
+      padding:8px 10px; border-radius:12px;
+      border:1px solid transparent;
+    }
+    .navlinks a:hover{border-color:var(--line); color:var(--text)}
+    .hero{
+      padding:46px 10px 22px;
+      text-align:left;
+    }
+    .kicker{
+      display:inline-flex; align-items:center; gap:10px;
+      font-family:var(--mono);
+      font-size:12px;
+      color:var(--muted);
+      padding:8px 12px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      background:rgba(255,255,255,.03);
+    }
+    .dot{
+      width:8px; height:8px; border-radius:99px;
+      background:linear-gradient(135deg,var(--accent),var(--accent2));
+      box-shadow: 0 0 0 4px rgba(124,92,255,.14);
+    }
+    h1{
+      margin:16px 0 10px;
+      font-size: clamp(30px, 4vw, 48px);
+      line-height:1.08;
+      letter-spacing:-0.02em;
+    }
+    .sub{
+      margin:0 0 18px;
+      font-size:15px;
+      line-height:1.7;
+      color:var(--muted);
+      max-width:68ch;
+    }
+    .ctarow{display:flex; gap:12px; flex-wrap:wrap; align-items:center}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding:12px 14px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.04);
+      color:var(--text);
+      font-size:14px;
+      transition:transform .12s ease, border-color .12s ease, background .12s ease;
+    }
+    .btn:hover{transform:translateY(-1px); border-color:rgba(255,255,255,.16)}
+    .btn.primary{
+      border-color:transparent;
+      background:linear-gradient(135deg,var(--accent),var(--accent2));
+      color:#0b0d12;
+      font-weight:700;
+    }
+    .btn.primary:hover{transform:translateY(-1px) scale(1.01)}
+    .btn .arrow{font-family:var(--mono)}
+    .fineprint{font-size:12px; color:var(--muted2); margin-top:10px}
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:14px;
+      margin-top:18px;
+    }
+    .card{
+      grid-column: span 4;
+      padding:18px 18px 16px;
+      border-radius:var(--radius);
+      border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      box-shadow:var(--shadow);
+      backdrop-filter: blur(10px);
+      position:relative;
+      overflow:hidden;
+    }
+    .card.featured{
+      grid-column: span 4;
+      border-color: rgba(124,92,255,.35);
+      background:
+        radial-gradient(900px 240px at 20% 0%, rgba(124,92,255,.18), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+    }
+    .badge{
+      position:absolute; top:14px; right:14px;
+      font-size:11px;
+      font-family:var(--mono);
+      color:var(--text);
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.04);
+    }
+    .plan{display:flex; align-items:flex-start; justify-content:space-between; gap:10px}
+    .plan h3{margin:0; font-size:16px; letter-spacing:.1px}
+    .plan p{margin:6px 0 0; font-size:12px; color:var(--muted)}
+    .price{
+      margin-top:14px;
+      display:flex; align-items:baseline; gap:8px;
+    }
+    .price .yen{
+      font-size:26px;
+      font-weight:800;
+      letter-spacing:-0.02em;
+    }
+    .price .unit{font-size:12px; color:var(--muted2)}
+    .list{margin:14px 0 14px; padding:0; list-style:none}
+    .list li{
+      display:flex; gap:10px; align-items:flex-start;
+      padding:8px 0;
+      border-top:1px dashed rgba(255,255,255,.10);
+    }
+    .list li:first-child{border-top:none}
+    .tick{
+      margin-top:2px;
+      width:18px; height:18px; border-radius:6px;
+      background:rgba(32,227,178,.14);
+      border:1px solid rgba(32,227,178,.22);
+      display:flex; align-items:center; justify-content:center;
+      font-family:var(--mono); font-size:12px; color:rgba(255,255,255,.84);
+      flex:0 0 auto;
+    }
+    .liText{font-size:13px; color:var(--muted); line-height:1.55}
+    .liText b{color:var(--text); font-weight:700}
+    .mini{
+      display:flex; gap:10px; flex-wrap:wrap;
+      margin-top:10px;
+    }
+    .pill{
+      font-size:11px;
+      font-family:var(--mono);
+      color:var(--muted);
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.03);
+    }
+    .section{
+      margin-top:34px;
+      padding:22px 18px;
+      border-radius:var(--radius2);
+      border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      box-shadow:var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+    .section h2{
+      margin:0 0 8px;
+      font-size:18px;
+      letter-spacing:-0.01em;
+    }
+    .section .desc{margin:0 0 14px; color:var(--muted); font-size:14px; line-height:1.7}
+    .two{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+    }
+    .box{
+      padding:16px;
+      border-radius:var(--radius);
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.03);
+    }
+    .box h4{margin:0 0 8px; font-size:14px}
+    .kv{display:flex; justify-content:space-between; gap:12px; padding:10px 0; border-top:1px dashed rgba(255,255,255,.10)}
+    .kv:first-child{border-top:none}
+    .k{color:var(--muted); font-size:13px}
+    .v{color:var(--text); font-size:13px; font-family:var(--mono)}
+    details{
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.03);
+      border-radius:14px;
+      padding:12px 14px;
+    }
+    details + details{margin-top:10px}
+    summary{
+      cursor:pointer;
+      list-style:none;
+      font-weight:700;
+      font-size:14px;
+    }
+    summary::-webkit-details-marker{display:none}
+    details p{margin:10px 0 0; color:var(--muted); line-height:1.7; font-size:13px}
+    footer{
+      margin-top:26px;
+      color:var(--muted2);
+      font-size:12px;
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    @media (max-width: 980px){
+      .card{grid-column: span 6}
+      .card.featured{grid-column: span 6}
+    }
+    @media (max-width: 640px){
+      .nav{padding:12px 12px}
+      .navlinks{display:none}
+      .hero{padding:34px 6px 12px}
+      .card{grid-column: span 12}
+      .card.featured{grid-column: span 12}
+      .two{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header class="nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <div class="name">Shunkan Records</div>
+          <div class="tag">Pricing / 料金表</div>
+        </div>
+      </div>
+      <nav class="navlinks" aria-label="ページ内リンク">
+        <a href="#plans">プラン</a>
+        <a href="#options">オプション</a>
+        <a href="#flow">制作フロー</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">お問い合わせ</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="kicker"><span class="dot"></span> Clear pricing, clean deliverables.</div>
+      <h1>料金表</h1>
+      <p class="sub">
+        「何が含まれて、何が追加になるか」を最初から明確に。
+        相談〜納品までの流れと、納品物・修正回数・オプションを整理しました。
+      </p>
+      <div class="ctarow">
+        <a class="btn primary" href="#contact">まず相談する <span class="arrow">→</span></a>
+        <a class="btn" href="#plans">プランを見る</a>
+      </div>
+      <div class="fineprint">※ 価格は目安です。内容・規模・納期によりお見積りします。</div>
+    </section>
+
+    <!-- PLANS -->
+    <section id="plans" class="grid" aria-label="料金プラン">
+      <article class="card">
+        <div class="plan">
+          <div>
+            <h3>Trial / お試し</h3>
+            <p>まずは短尺で相性確認</p>
+          </div>
+        </div>
+        <div class="price">
+          <div class="yen">¥10,000</div>
+          <div class="unit">/ 1本</div>
+        </div>
+        <ul class="list">
+          <li><span class="tick">✓</span><div class="liText"><b>15〜30秒</b>（Reels/TikTok想定）</div></li>
+          <li><span class="tick">✓</span><div class="liText">撮影 <b>〜60分</b>（近距離想定）</div></li>
+          <li><span class="tick">✓</span><div class="liText">編集：カット/色/音調整</div></li>
+          <li><span class="tick">✓</span><div class="liText">修正 <b>1回</b></div></li>
+        </ul>
+        <div class="mini">
+          <span class="pill">納期：7日目安</span>
+          <span class="pill">縦/横どちらもOK</span>
+        </div>
+      </article>
+
+      <article class="card featured">
+        <div class="badge">POPULAR</div>
+        <div class="plan">
+          <div>
+            <h3>Standard / スタンダード</h3>
+            <p>MV・PRの基準プラン</p>
+          </div>
+        </div>
+        <div class="price">
+          <div class="yen">¥50,000</div>
+          <div class="unit">/ 1本</div>
+        </div>
+        <ul class="list">
+          <li><span class="tick">✓</span><div class="liText"><b>1〜3分</b>（MV/PR）</div></li>
+          <li><span class="tick">✓</span><div class="liText">撮影 <b>〜3時間</b></div></li>
+          <li><span class="tick">✓</span><div class="liText">編集：色・音・テンポ設計</div></li>
+          <li><span class="tick">✓</span><div class="liText">修正 <b>2回</b></div></li>
+          <li><span class="tick">✓</span><div class="liText">書き出し：<b>4K/フルHD</b></div></li>
+        </ul>
+        <div class="mini">
+          <span class="pill">納期：10〜14日</span>
+          <span class="pill">SNS用短尺1本 +¥8,000</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="plan">
+          <div>
+            <h3>Premium / プレミアム</h3>
+            <p>企画・演出込みで作り切る</p>
+          </div>
+        </div>
+        <div class="price">
+          <div class="yen">¥120,000</div>
+          <div class="unit">/ 1本</div>
+        </div>
+        <ul class="list">
+          <li><span class="tick">✓</span><div class="liText"><b>3〜5分</b>（MV/Brand film）</div></li>
+          <li><span class="tick">✓</span><div class="liText">撮影 <b>半日</b>（最大6h目安）</div></li>
+          <li><span class="tick">✓</span><div class="liText">構成案/絵コンテ（簡易）</div></li>
+          <li><span class="tick">✓</span><div class="liText">編集：演出・質感・世界観優先</div></li>
+          <li><span class="tick">✓</span><div class="liText">修正 <b>3回</b></div></li>
+        </ul>
+        <div class="mini">
+          <span class="pill">納期：2〜3週間</span>
+          <span class="pill">遠方撮影：別途</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- OPTIONS -->
+    <section id="options" class="section">
+      <h2>オプション</h2>
+      <p class="desc">必要になりがちな追加要素だけ明示（不透明さを消す）。</p>
+
+      <div class="two">
+        <div class="box">
+          <h4>追加料金の目安</h4>
+          <div class="kv"><div class="k">撮影延長（30分）</div><div class="v">+ ¥5,000</div></div>
+          <div class="kv"><div class="k">追加修正（1回）</div><div class="v">+ ¥3,000</div></div>
+          <div class="kv"><div class="k">テロップ/字幕（短尺）</div><div class="v">+ ¥5,000〜</div></div>
+          <div class="kv"><div class="k">BTS/メイキング（1〜2分）</div><div class="v">+ ¥15,000〜</div></div>
+          <div class="kv"><div class="k">縦/横 両対応書き出し</div><div class="v">+ ¥3,000</div></div>
+        </div>
+
+        <div class="box">
+          <h4>交通・ロケ関連</h4>
+          <div class="kv"><div class="k">交通費</div><div class="v">実費</div></div>
+          <div class="kv"><div class="k">スタジオ/施設費</div><div class="v">実費</div></div>
+          <div class="kv"><div class="k">遠方（片道60分以上）</div><div class="v">要見積</div></div>
+          <div class="kv"><div class="k">撮影許可・申請</div><div class="v">要相談</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLOW -->
+    <section id="flow" class="section">
+      <h2>制作フロー</h2>
+      <p class="desc">最短で「いい映像」に到達するための標準手順。</p>
+
+      <div class="two">
+        <div class="box">
+          <h4>1. ヒアリング</h4>
+          <p style="margin:0;color:var(--muted);line-height:1.7;font-size:13px">
+            目的（伸ばしたい/世界観/売りたいもの）・参考動画・納期・予算を確認。
+            「誰に何を感じてほしいか」を先に言語化します。
+          </p>
+        </div>
+        <div class="box">
+          <h4>2. 撮影 → 編集 → 初稿</h4>
+          <p style="margin:0;color:var(--muted);line-height:1.7;font-size:13px">
+            撮影後、色・音・テンポを整えて初稿提出。修正はプラン内回数まで対応。
+          </p>
+        </div>
+      </div>
+
+      <div class="two" style="margin-top:14px">
+        <div class="box">
+          <h4>3. 最終調整</h4>
+          <p style="margin:0;color:var(--muted);line-height:1.7;font-size:13px">
+            “違和感の排除”と“見続けられるテンポ”に集中して磨きます。
+          </p>
+        </div>
+        <div class="box">
+          <h4>4. 納品</h4>
+          <p style="margin:0;color:var(--muted);line-height:1.7;font-size:13px">
+            4K/フルHD、縦横指定で書き出し。リンク納品（必要ならデータ納品も可）。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <h2>FAQ</h2>
+      <p class="desc">よく聞かれるところだけ先回りで回答。</p>
+
+      <details>
+        <summary>修正はどこまでが無料？</summary>
+        <p>色味・テンポ・テロップ文言など、編集作業で完結する範囲はプラン内回数まで対応。撮り直しや大幅な構成変更は別途になります。</p>
+      </details>
+
+      <details>
+        <summary>音源（楽曲）の使用はどうなる？</summary>
+        <p>MVは基本的にアーティスト側が使用権を保有している前提。PRやSNSで市販楽曲を使う場合は、各プラットフォームの規約に沿って選定します。</p>
+      </details>
+
+      <details>
+        <summary>支払いタイミングは？</summary>
+        <p>基本：着手前に50%（予約確定）、納品前に残額。少額案件は納品前一括でもOK。</p>
+      </details>
+
+      <details>
+        <summary>トライアルをやった人を覚えておくには？</summary>
+        <p>フォーム or スプレッドシートで「名前・日付・SNS・プラン・次回提案」を1行で管理するのが最速。必要ならそのテンプレも作れる。</p>
+      </details>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <h2>お問い合わせ</h2>
+      <p class="desc">まずは内容だけ投げてOK。予算感が未確定でも、目的から最適化して提案します。</p>
+
+      <div class="two">
+        <div class="box">
+          <h4>連絡先（例）</h4>
+          <div class="kv"><div class="k">Instagram</div><div class="v">@your_account</div></div>
+          <div class="kv"><div class="k">Mail</div><div class="v">your@email.com</div></div>
+          <div class="kv"><div class="k">LINE</div><div class="v">@your_line</div></div>
+        </div>
+
+        <div class="box">
+          <h4>送ってほしい情報</h4>
+          <p style="margin:0;color:var(--muted);line-height:1.7;font-size:13px">
+            ①目的（例：アーティスト認知/来店/採用）<br/>
+            ②参考動画URL（あれば）<br/>
+            ③納期（いつまでに）<br/>
+            ④撮影場所（大まかでOK）<br/>
+            ⑤予算感（目安でOK）
+          </p>
+          <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap">
+            <a class="btn primary" href="mailto:your@email.com?subject=%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99&body=%E7%9B%AE%E7%9A%84%EF%BC%9A%0A%E5%8F%82%E8%80%83%EF%BC%9A%0A%E7%B4%8D%E6%9C%9F%EF%BC%9A%0A%E5%A0%B4%E6%89%80%EF%BC%9A%0A%E4%BA%88%E7%AE%97%EF%BC%9A">メールで相談 <span class="arrow">→</span></a>
+            <a class="btn" href="#plans">プラン確認</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© <span id="y"></span> Shunkan Records</div>
+      <div style="font-family:var(--mono)">Last update: <span id="d"></span></div>
+    </footer>
+  </div>
+
+  <script>
+    const now = new Date();
+    document.getElementById("y").textContent = now.getFullYear();
+    document.getElementById("d").textContent = now.toISOString().slice(0,10);
+  </script>
+</body>
+</html>
